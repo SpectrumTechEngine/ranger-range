@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#f7b267"/>
+  <rect y="360" width="512" height="152" fill="#c98d55"/>
+  <circle cx="400" cy="110" r="44" fill="#fff3c4"/>
+  <!-- cardboard cutout baddie -->
+  <g stroke="#5a3d20" stroke-width="10" stroke-linejoin="round" fill="#d6ae78">
+    <rect x="200" y="250" width="112" height="150" rx="20"/>
+    <circle cx="256" cy="200" r="52"/>
+    <path d="M168 160 h176 l-10 14 h-156z"/>
+    <path d="M206 160 l8 -62 l42 16 l42 -16 l8 62z"/>
+    <path d="M300 262 l84 -14 l4 24 l-84 16z"/>
+  </g>
+  <rect x="370" y="236" width="70" height="20" rx="4" fill="#34343c"/>
+  <path d="M206 206 h100 l-50 46z" fill="#b3262a"/>
+  <circle cx="238" cy="190" r="7" fill="#2b1d10"/>
+  <circle cx="274" cy="190" r="7" fill="#2b1d10"/>
+  <!-- bang -->
+  <path d="M440 300 l18 -40 l6 44 l40 -14 l-30 32 l34 26 l-44 -4 l-4 42 l-20 -38 l-34 24 l12 -40 l-40 -10z" fill="#ffc23d" stroke="#e9874f" stroke-width="6"/>
+</svg>

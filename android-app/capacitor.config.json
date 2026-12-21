@@ -1,0 +1,10 @@
+{
+  "appId": "com.thespectrumtechengine.rangerrange",
+  "appName": "Ranger Range",
+  "webDir": "www",
+  "backgroundColor": "#3a2416",
+  "server": {
+    "url": "https://thespectrumtechengine.com/ranger-range/",
+    "errorPath": "index.html"
+  }
+}

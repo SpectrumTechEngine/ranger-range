@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ranger Range</title>
+  <meta name="description" content="A one-button Wild West shooting range: blast the cardboard baddies, spare the citizens. Works with a Bluetooth shutter, a keyboard or a tap.">
+  <meta name="theme-color" content="#3a2416">
+  <!-- Lets phones install this as an app with its own icon and name -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ranger Range">
+  <!-- The picture and title WhatsApp shows under a link to the game -->
+  <meta property="og:title" content="Ranger Range">
+  <meta property="og:description" content="Wild West ranger training. Blast the cardboard baddies, spare the citizens. One button.">
+  <meta property="og:image" content="https://thespectrumtechengine.com/ranger-range/share.jpg">
+  <meta property="og:url" content="https://thespectrumtechengine.com/ranger-range/">
+  <meta property="og:type" content="website">
+  <!-- Usage numbers and owner tools, shared by every Spectrum Tech Engine app -->
+  <script src="https://thespectrumtechengine.com/ste-owner.js" data-app="ranger-range" defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- 1. Set up button -->
+  <section id="scr-setup" class="screen narrow" hidden>
+    <h1>Set up button</h1>
+    <p id="setup-msg" class="big">Press your shutter button now.</p>
+    <p id="setup-hint" class="hint warn" hidden>Not hearing your button? Phones often keep the volume key for themselves. Switch your clicker to Enter mode, then try Re-learn.</p>
+    <div id="setup-captured" class="stack" hidden>
+      <p class="big">Got it: <strong id="setup-code"></strong></p>
+      <button id="btn-use" class="btn primary">Use this</button>
+      <button id="btn-relearn" class="btn">Re-learn</button>
+    </div>
+    <button id="btn-setup-relearn" class="btn" hidden>Re-learn</button>
+    <button id="btn-skip" class="btn ghost">Skip: play with tap, Space or Enter</button>
+  </section>
+
+  <!-- 2. Menu -->
+  <section id="scr-menu" class="screen narrow" hidden>
+    <div class="logo" aria-hidden="true">🤠 🎯 💥</div>
+    <h1>Ranger Range</h1>
+    <p class="sub">Ranger training at Dusty Gulch. Blast the baddies, spare the citizens.</p>
+
+    <div class="opt">
+      <label for="speed" class="opt-title">Speed: <strong id="speed-num">3</strong> <span id="speed-name" class="rank">Deputy</span></label>
+      <input id="speed" type="range" min="1" max="10" step="1" value="3">
+      <div class="slider-ends"><span>1 slow</span><span>10 nearly impossible</span></div>
+      <p id="speed-info" class="hint"></p>
+    </div>
+
+    <div class="opt">
+      <span class="opt-title">Lives</span>
+      <div class="seg" role="radiogroup" aria-label="Lives">
+        <button class="btn seg-btn" data-lives="1" role="radio">1</button>
+        <button class="btn seg-btn" data-lives="3" role="radio">3</button>
+        <button class="btn seg-btn" data-lives="5" role="radio">5</button>
+        <button class="btn seg-btn" data-lives="0" role="radio">∞</button>
+      </div>
+    </div>
+
+    <div class="opt">
+      <span class="opt-title">Game length</span>
+      <div class="seg" role="radiogroup" aria-label="Game length">
+        <button class="btn seg-btn" data-len="short" role="radio">Short<small>10 baddies</small></button>
+        <button class="btn seg-btn" data-len="medium" role="radio">Medium<small>20 baddies</small></button>
+        <button class="btn seg-btn" data-len="long" role="radio">Long<small>50 baddies</small></button>
+      </div>
+    </div>
+
+    <button id="btn-start" class="btn primary huge">Start</button>
+    <p class="best">Your best at this setting: <strong id="menu-best">none yet</strong></p>
+    <p id="menu-key" class="hint"></p>
+    <div class="row">
+      <button id="btn-menu-relearn" class="btn">Re-learn button</button>
+      <button id="btn-sound" class="btn ghost">Sound: on</button>
+    </div>
+    <details class="howto">
+      <summary>How to play</summary>
+      <ul>
+        <li>Cardboard people pop up in the windows, doors and behind cover.</li>
+        <li><b>Gun = baddie.</b> Press to blast them. Everyone else is a citizen: don't shoot!</li>
+        <li>Your reaction time flashes up after every hit.</li>
+        <li><b>Score = all your times added up, divided by the baddies you hit. Lowest wins.</b></li>
+        <li>A baddie that gets away adds <b>1 second</b>. If you run out of lives, every baddie still to come counts as one that got away.</li>
+        <li>Shooting a citizen costs a life.</li>
+        <li>Shooting at nothing <b>jams your gun</b> for 1 second. No button-mashing!</li>
+        <li>Two at once? Both baddies: one press gets both. Both citizens: hold your nerve.</li>
+        <li>Watch for tricks: lookalikes holding bananas and bottles, cutouts that spin round, fake pop-ups, and baddies hiding behind hostages (wait for the clear shot).</li>
+        <li>Pause with the button on screen, Esc or P.</li>
+      </ul>
+    </details>
+    <img class="ste-logo" src="ste-logo.png" alt="The Spectrum Tech Engine" width="560" height="76">
+  </section>
+
+  <!-- 3. Playing -->
+  <section id="scr-play" class="screen play" hidden>
+    <header class="hud">
+      <span id="hud-left" class="hud-item">Baddies 0/20</span>
+      <span id="hud-lives" class="lives" aria-label="Lives"></span>
+      <span id="hud-avg" class="hud-item avg">—</span>
+      <button id="btn-pause" class="btn small">Pause</button>
+    </header>
+    <canvas id="field"></canvas>
+    <p id="sheriff" class="sheriff">🤠 <b>Sheriff Buck:</b> <span id="sheriff-say"></span></p>
+  </section>
+
+  <!-- 4. Results -->
+  <section id="scr-results" class="screen narrow" hidden>
+    <h1 id="res-title">Training complete!</h1>
+    <p id="res-newbest" class="newbest" hidden>New best at this setting!</p>
+    <div class="score-big" id="res-score">0.000s</div>
+    <p id="res-setting" class="sub"></p>
+    <p id="res-verdict" class="sheriff-verdict"></p>
+    <table class="stats">
+      <tr><td>Baddies hit</td><td id="res-hits">0</td></tr>
+      <tr><td>Got away (+1s each)</td><td id="res-miss">0</td></tr>
+      <tr id="row-unplayed"><td>Never reached (+1s each)</td><td id="res-unplayed">0</td></tr>
+      <tr><td>Citizens shot</td><td id="res-inn">0</td></tr>
+      <tr><td>Gun jams</td><td id="res-jams">0</td></tr>
+      <tr><td>Fastest shot</td><td id="res-fast">—</td></tr>
+      <tr><td>Best at this setting</td><td id="res-best">—</td></tr>
+    </table>
+    <button id="btn-again" class="btn primary huge">Play again</button>
+    <div class="row">
+      <button id="btn-share" class="btn">Share score</button>
+      <button id="btn-to-menu" class="btn ghost">Menu</button>
+    </div>
+  </section>
+
+  <!-- Pause overlay -->
+  <div id="pause" class="overlay" hidden>
+    <div class="overlay-box">
+      <h2>Paused</h2>
+      <button id="btn-resume" class="btn primary huge">Resume</button>
+      <button id="btn-quit" class="btn ghost">Quit to menu</button>
+      <p class="hint">Your button, Space or Enter also resumes.</p>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

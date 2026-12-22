@@ -1,6 +1,6 @@
 // Ranger Range service worker: caches the game so it works offline.
 // IMPORTANT: change the version number below on every release so phones pick up the new files.
-const CACHE = 'ranger-range-v3';
+const CACHE = 'ranger-range-v4';
 const FILES = ['./', 'index.html', 'style.css', 'game.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'ste-logo.png'];
 
 self.addEventListener('install', (e) => {

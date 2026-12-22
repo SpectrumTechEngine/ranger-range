@@ -95,6 +95,36 @@
   function show(name) {
     screen = name;
     ['setup', 'menu', 'play', 'results'].forEach((n) => { $('scr-' + n).hidden = n !== name; });
+    $('app').scrollTop = 0;
+  }
+
+  // ---------- Always landscape on phones ----------
+  // Phone held upright: style.css turns the whole game sideways (class "turned").
+  // On Start we also ask for full screen + a real landscape lock. Android Chrome allows that; iPhones ignore it.
+  const root = document.documentElement;
+  function isPhone() {
+    const touch = navigator.maxTouchPoints > 0 && matchMedia('(any-pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches;
+    return touch && Math.min(window.screen.width, window.screen.height) < 600; // tablets are wide enough as they are
+  }
+  function layout() {
+    const phone = isPhone();
+    const shortWide = window.innerHeight < 500 && window.innerWidth >= 560; // any short, wide window gets the side-by-side layout
+    root.classList.toggle('phone', phone || shortWide);
+    root.classList.toggle('turned', phone && window.innerHeight > window.innerWidth);
+  }
+  layout();
+  window.addEventListener('resize', layout); // added before the canvas resize below, so the canvas measures the new layout
+  function lockLandscape() {
+    const so = window.screen.orientation;
+    if (!so || !so.lock) return;
+    try { so.lock('landscape').catch(() => {}); } catch (e) { /* not supported */ }
+  }
+  // Returns true if the screen is about to change, so the game can wait a moment before the first cutout.
+  function goLandscape() {
+    if (!isPhone() || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return false; // the Android app is locked to landscape already
+    if (document.fullscreenElement || !root.requestFullscreen || matchMedia('(display-mode: standalone)').matches) { lockLandscape(); return false; }
+    try { root.requestFullscreen({ navigationUI: 'hide' }).then(lockLandscape, () => {}); } catch (e) { return false; }
+    return true;
   }
 
   // ---------- Sound (made with Web Audio, no files) ----------
@@ -506,10 +536,10 @@
   const cv = $('field'), ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1;
   function resize() {
-    const r = cv.getBoundingClientRect();
-    if (!r.width || !r.height) return;
+    const w = cv.clientWidth, h = cv.clientHeight; // not getBoundingClientRect: that swaps width and height when turned
+    if (!w || !h) return;
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = r.width; H = r.height;
+    W = w; H = h;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     if (G) draw();
   }
@@ -520,11 +550,12 @@
 
   function startGame() {
     ac(); // unlock sound on this press
+    const turning = goLandscape();
     G = {
       t: 0, lastPerf: performance.now(), paused: false, ending: 0, over: false,
       C: cfgFor(speed), speed, livesOpt: lives, lives: lives || Infinity, len, total: LENGTHS[len].n,
       presented: 0, hits: 0, misses: 0, unplayed: 0, innocents: 0, jams: 0, react: 0, fastest: Infinity,
-      targets: [], fx: [], texts: [], next: 0.7, jam: 0, flash: 0, shake: 0,
+      targets: [], fx: [], texts: [], next: turning ? 1.7 : 0.7, jam: 0, flash: 0, shake: 0,
       lastSlot: null, lastFlinch: false, banner: { text: 'Get ready!', t: 0, dur: 1.8 },
       hitsSinceSay: 0,
     };

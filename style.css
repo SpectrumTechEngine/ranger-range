@@ -113,3 +113,54 @@ h1 { margin: 0; font-size: 2.2rem; font-family: Georgia, "Times New Roman", seri
 
 /* The Spectrum Tech Engine badge (5 quick taps opens the owner tools) */
 .ste-logo{display:block;width:180px;max-width:60%;height:auto;margin:18px auto 4px;opacity:.85}
+
+/* ---------- Phones: always landscape (game.js adds "phone" and "turned") ---------- */
+.phone {
+  --long: 100dvw; --short: 100dvh;
+  --pt: max(8px, env(safe-area-inset-top)); --pr: max(12px, env(safe-area-inset-right));
+  --pb: max(8px, env(safe-area-inset-bottom)); --pl: max(12px, env(safe-area-inset-left));
+}
+/* Held upright: the picture's top is the phone's right-hand edge, so the notch gaps move round too */
+.turned {
+  --long: 100dvh; --short: 100dvw;
+  --pt: max(8px, env(safe-area-inset-right)); --pr: max(12px, env(safe-area-inset-bottom));
+  --pb: max(8px, env(safe-area-inset-left)); --pl: max(12px, env(safe-area-inset-top));
+}
+.phone #app { max-width: none; min-height: var(--short); padding: var(--pt) var(--pr) var(--pb) var(--pl); }
+.turned body { overflow: hidden; }
+.turned #app {
+  position: fixed; top: 0; left: 0; width: var(--long); height: var(--short); min-height: 0;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  transform-origin: 0 0; transform: translateX(var(--short)) rotate(90deg);
+}
+.turned #speed { touch-action: none; } /* sliding it is an up-down swipe on a phone held upright */
+.phone .screen { min-height: calc(var(--short) - var(--pt) - var(--pb)); gap: 8px; }
+.phone h1 { font-size: 1.7rem; }
+.phone .btn { min-height: 46px; padding: 6px 16px; font-size: 1rem; }
+.phone .btn.huge { min-height: 58px; font-size: 1.35rem; }
+
+/* Playing: big picture on the left, score panel on the right */
+.phone .play {
+  display: grid; height: calc(var(--short) - var(--pt) - var(--pb));
+  grid-template: "field hud" auto "field sheriff" 1fr / minmax(0, 1fr) 150px; gap: 8px 10px;
+}
+.phone #field { grid-area: field; height: 100%; min-height: 0; }
+.phone .hud { grid-area: hud; flex-direction: column; align-items: stretch; gap: 6px; }
+.phone .hud .btn { min-height: 52px; order: -1; }
+.phone .sheriff { grid-area: sheriff; align-self: end; font-size: .95rem; padding: 6px 10px; }
+
+/* Menu and results: two columns so the main button is on screen without scrolling */
+.phone #scr-menu, .phone #scr-results { display: grid; max-width: 820px; grid-template-columns: 1fr 1.15fr; gap: 6px 20px; align-content: center; justify-items: center; }
+.phone #scr-menu > *, .phone #scr-results > * { grid-column: 1; }
+.phone #scr-menu .logo { display: none; }
+.phone #scr-menu .opt { grid-column: 2; gap: 4px; }
+.phone #scr-menu .opt:nth-of-type(2) { grid-row: 1 / span 3; align-self: center; }
+.phone #scr-menu .opt:nth-of-type(3) { grid-row: 4; }
+.phone #scr-menu .opt:nth-of-type(4) { grid-row: 5 / span 2; }
+.phone #scr-menu .howto { grid-row: 7; }
+.phone #scr-menu .ste-logo { grid-column: 2; grid-row: 7; align-self: start; margin: 8px auto 0; }
+.phone .btn.seg-btn { padding: 4px; }
+.phone #scr-results .stats { grid-column: 2; grid-row: 1 / span 7; align-self: center; font-size: 1rem; }
+.phone #scr-results .stats td { padding: 5px 10px; }
+.phone .score-big { font-size: 3.2rem; }
+.phone .overlay-box { gap: 10px; padding: 8px; }

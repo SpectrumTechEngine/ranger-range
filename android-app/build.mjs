@@ -9,7 +9,7 @@ import path from "node:path";
 
 const APK_NAME = "ranger-range.apk";
 const ICON = "icon-512.png";                 // the website's own icon, in the repo's top folder
-const ORIENTATION = null;        // null = the screen turns freely
+const ORIENTATION = "sensorLandscape"; // always landscape, either way up (null = the screen turns freely)
 const PERMISSIONS = [];         // extra Android permissions this app needs
 const INNER = 760;                       // how big the icon sits inside the 1024 Android icon (smaller = more room round it)
 
